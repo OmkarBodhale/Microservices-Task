@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: gateway-service
-          image: gateway-service:v1
+          image: gateway-service:v1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3003
