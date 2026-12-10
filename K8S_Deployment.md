@@ -12,4 +12,11 @@ kubectl apply -f .\Microservices\gateway-service\gateway-configmap.yaml -f .\Mic
 <img width="1557" height="140" alt="image" src="https://github.com/user-attachments/assets/0fe5a7bb-7791-4ad3-a111-9c0b751de09e" />
 
 kubectl get deployments,pods,svc
-<img width="1566" height="525" alt="image" src="https://github.com/user-attachments/assets/74ec681d-91f9-4b09-b66b-1284c79cd102" />
+<img width="1567" height="166" alt="image" src="https://github.com/user-attachments/assets/8e6e338b-b77f-4e57-9938-06cc491edadb" />
+
+kubectl get pods
+<img width="1565" height="157" alt="image" src="https://github.com/user-attachments/assets/16cf61aa-9b0e-4034-a2a5-08d60d967e7d" />
+
+kubectl get svc
+<img width="1557" height="175" alt="image" src="https://github.com/user-attachments/assets/3b2dcc68-9a05-44ee-bbda-d92a7a1a21ca" />
+
