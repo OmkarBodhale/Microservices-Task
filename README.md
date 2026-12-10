@@ -69,6 +69,7 @@ This document provides details on testing various services after running the `do
    docker build -t user-service:v1.0 .\Microservices\user-service\.
    docker build -t product-service:v1.0 .\Microservices\product-service\.
    docker build -t gateway-service:v1.0 .\Microservices\gateway-service\.
+   docker build -t order-service:v1.0 .\Microservices\order-service\.
    ```
   Commands to get Docker Container running using specific Docker Image
      
@@ -76,6 +77,7 @@ This document provides details on testing various services after running the `do
      docker run -p 3000:3000 -d --name user-service user-service:v1.0 
      docker run -p 3001:3001 -d --name product-service product-service:v1.0
      docker run -p 3003:3003 -d --name gateway-service gateway-service:v1.0 
+     docker run -p 3004:3004 -d --name order-service order-service:v1.0
      ```
   Verify whether each container running in Docker Desktop
   <img width="1917" height="985" alt="image" src="https://github.com/user-attachments/assets/67d726c4-8c28-4137-bb74-d0145a0d350e" />
