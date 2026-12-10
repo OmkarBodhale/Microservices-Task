@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-service-deployment
+  labels:
+    app: gateway-service
+    tier: gateway
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gateway-service
+  template:
+    metadata:
+      labels:
+        app: gateway-service
+        tier: gateway
+    spec:
+      containers:
+        - name: gateway-service
+          image: gateway-service:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3003
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: PORT
+              value: "3003"
+            - name: SERVICE_NAME
+              value: "gateway-service"
+            - name: USER_SERVICE_URL
+              value: "http://user-service:3000"
+            - name: PRODUCT_SERVICE_URL
+              value: "http://product-service:3001"
+            - name: ORDER_SERVICE_URL
+              value: "http://order-service:3002"
+            - name: PROXY_CONFIG_PATH
+              value: "/etc/gateway/routes.json"
+          volumeMounts:
+            - name: proxy-config-volume
+              mountPath: /etc/gateway
+              readOnly: true
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+          livenessProbe:
+            tcpSocket:
+              port: 3003
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            tcpSocket:
+              port: 3003
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: proxy-config-volume
+          configMap:
+            name: gateway-proxy-config
