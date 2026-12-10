@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: product-service
-          image: product-service:v1
+          image: product-service:v1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3001
