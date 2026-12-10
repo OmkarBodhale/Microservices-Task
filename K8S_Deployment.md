@@ -49,3 +49,26 @@ kubectl get endpoints
 ```
 <img width="1560" height="196" alt="image" src="https://github.com/user-attachments/assets/2af1cc2e-b3e0-4094-9d27-2eb5f3fa7fec" />
 
+## Step 3: Verify Internal DNS & Environment Injection
+
+```
+kubectl exec deploy/gateway-service-deployment -- printenv | Select-String -Pattern "SERVICE_URL"
+```
+<img width="1566" height="171" alt="image" src="https://github.com/user-attachments/assets/ffdfb531-6b2e-4b9e-be79-99170964236b" />
+
+## Step 4:Test endpoints in a separate terminal:
+```
+curl.exe -i http://localhost:3003/api/users
+curl.exe -i http://localhost:3003/api/products
+curl.exe -i http://localhost:3003/api/orders
+```
+<img width="1482" height="696" alt="image" src="https://github.com/user-attachments/assets/ab6170a2-9c0e-4dbe-8b5e-dcf6acf93a71" />
+
+### Cleanup
+To remove all deployed resources from the cluster:
+```
+kubectl delete -f .
+```
+
+
+
